@@ -19,7 +19,11 @@ pub struct ModelAppResponse {
 pub struct ModelMercariAutocompleteResponse {
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(rename = "suggestions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "suggestions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub suggestions: Option<Vec<String>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -65,11 +69,23 @@ pub struct ModelMercariHomeResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMercariItemDetailResponse {
-    #[serde(rename = "category_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_code: Option<i64>,
-    #[serde(rename = "condition_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "condition_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub condition_code: Option<i64>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
     pub extras: Option<serde_json::Value>,
@@ -79,11 +95,23 @@ pub struct ModelMercariItemDetailResponse {
     pub id: Option<String>,
     #[serde(rename = "photos", default, skip_serializing_if = "Option::is_none")]
     pub photos: Option<Vec<String>>,
-    #[serde(rename = "price_cents", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "price_cents",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub price_cents: Option<i64>,
-    #[serde(rename = "shipping_from_state", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shipping_from_state",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shipping_from_state: Option<String>,
-    #[serde(rename = "similar_items", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "similar_items",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub similar_items: Option<Vec<ModelMercariItemSummary>>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -95,9 +123,17 @@ pub struct ModelMercariItemDetailResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelMercariItemSummary {
-    #[serde(rename = "condition_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "condition_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub condition_code: Option<i64>,
-    #[serde(rename = "created_at_unix", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "created_at_unix",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub created_at_unix: Option<i64>,
     #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
     pub extras: Option<serde_json::Value>,
@@ -105,17 +141,33 @@ pub struct ModelMercariItemSummary {
     pub id: Option<String>,
     #[serde(rename = "num_likes", default, skip_serializing_if = "Option::is_none")]
     pub num_likes: Option<i64>,
-    #[serde(rename = "original_price_cents", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "original_price_cents",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub original_price_cents: Option<i64>,
-    #[serde(rename = "price_cents", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "price_cents",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub price_cents: Option<i64>,
     #[serde(rename = "seller_id", default, skip_serializing_if = "Option::is_none")]
     pub seller_id: Option<String>,
-    #[serde(rename = "thumbnail_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "thumbnail_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub thumbnail_url: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    #[serde(rename = "updated_at_unix", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "updated_at_unix",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub updated_at_unix: Option<i64>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -127,7 +179,11 @@ pub struct ModelMercariItemSummary {
 pub struct ModelMercariMasterResponse {
     #[serde(rename = "brands", default, skip_serializing_if = "Option::is_none")]
     pub brands: Option<Vec<ModelMercariBrand>>,
-    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub categories: Option<Vec<ModelMercariCategory>>,
     #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
     pub extras: Option<serde_json::Value>,
@@ -145,7 +201,11 @@ pub struct ModelMercariSearchResponse {
     pub items: Option<Vec<ModelMercariItemSummary>>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(rename = "total_results", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "total_results",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub total_results: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -161,7 +221,11 @@ pub struct ModelMercariSize {
     pub id: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "short_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "short_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub short_name: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,

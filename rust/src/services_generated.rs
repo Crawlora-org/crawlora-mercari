@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            mercari: MercariApi { inner: Arc::clone(&inner) },
+            mercari: MercariApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -64,23 +66,32 @@ impl MercariApi {
         &self,
         params: MercariAutocompleteParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("mercari-autocomplete", &params, RequestOptions::default()).await
+        self.inner
+            .call("mercari-autocomplete", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn home(&self, params: MercariHomeParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mercari-home", &params, RequestOptions::default()).await
+        self.inner
+            .call("mercari-home", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn item(&self, params: MercariItemParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mercari-item", &params, RequestOptions::default()).await
+        self.inner
+            .call("mercari-item", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn master(&self, params: MercariMasterParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mercari-master", &params, RequestOptions::default()).await
+        self.inner
+            .call("mercari-master", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn search(&self, params: MercariSearchParams) -> Result<ApiResponse, Error> {
-        self.inner.call("mercari-search", &params, RequestOptions::default()).await
+        self.inner
+            .call("mercari-search", &params, RequestOptions::default())
+            .await
     }
-
 }
