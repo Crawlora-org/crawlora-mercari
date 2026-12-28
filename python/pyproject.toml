@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crawlora-mercari"
+version = "0.1.0"
+description = "Python client for Crawlora's hosted Mercari API. Access public marketplace search, item details, categories and search suggestions."
+readme = "README.md"
+keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "mercari", "mercari-api", "mercari-scraper", "mercari-data", "mercari-public-marketplace-search", "mercari-item-details", "mercari-categories-search-suggestions"]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Crawlora" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Typing :: Typed",
+]
+dependencies = ["typing-extensions>=4.7; python_version < '3.11'"]
+
+[project.optional-dependencies]
+async = ["httpx>=0.27"]
+test = ["mypy>=1.11", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=mercari-python-homepage"
+Documentation = "https://crawlora.net/docs?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=mercari-python-api-docs"
+Repository = "https://github.com/Crawlora-org/crawlora-mercari"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crawlora_mercari"]
+
+[tool.setuptools.package-data]
+"crawlora_mercari" = ["py.typed", "*.pyi"]

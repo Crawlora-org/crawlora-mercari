@@ -1,0 +1,670 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "mercari.AutocompleteResponse": {
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.Brand": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every protobuf field of the brand that this service has not mapped to a name, as `field_<number>` arrays.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.Category": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every protobuf field of the category that this service has not mapped to a name, as `field_<number>` arrays.",
+          "type": "object"
+        },
+        "icon_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parent_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.HomeResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every unmapped protobuf field of the home response, including the second item carousel (`field_2` -> `field_1` -> `field_4`), as `field_<number>` arrays.",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/mercari.ItemSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.ItemDetailResponse": {
+      "properties": {
+        "category_code": {
+          "type": "integer"
+        },
+        "condition_code": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every protobuf field of the item detail that this service has not mapped to a name, as `field_<number>` arrays. Fields of the surrounding messages sit under `entry`, `container` and `response`.",
+          "type": "object"
+        },
+        "hashtags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "photos": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_cents": {
+          "type": "integer"
+        },
+        "shipping_from_state": {
+          "type": "string"
+        },
+        "similar_items": {
+          "items": {
+            "$ref": "#/definitions/mercari.ItemSummary"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.ItemSummary": {
+      "properties": {
+        "condition_code": {
+          "type": "integer"
+        },
+        "created_at_unix": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every protobuf field of the item card that this service has not mapped to a name, as `field_<number>` arrays in the upstream wire order (see extras.go). Wrapper-level fields sit under `wrapper`.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "num_likes": {
+          "type": "integer"
+        },
+        "original_price_cents": {
+          "type": "integer"
+        },
+        "price_cents": {
+          "type": "integer"
+        },
+        "seller_id": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "updated_at_unix": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.MasterResponse": {
+      "properties": {
+        "brands": {
+          "items": {
+            "$ref": "#/definitions/mercari.Brand"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/mercari.Category"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every protobuf field of the master container beyond the category, size and brand lists (shipping options and other configuration), as `field_<number>` arrays.",
+          "type": "object"
+        },
+        "sizes": {
+          "items": {
+            "$ref": "#/definitions/mercari.Size"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.SearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every unmapped protobuf field of the search response (for example the next-page cursor `field_3` and the sibling fields of the results wrapper), as `field_<number>` arrays.",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/mercari.ItemSummary"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "total_results": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.Size": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every protobuf field of the size that this service has not mapped to a name, as `field_<number>` arrays.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "short_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.autocompleteResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mercari.AutocompleteResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.homeResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mercari.HomeResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.masterResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mercari.MasterResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mercari.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mercari.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/mercari/autocomplete": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Mercari's own search-suggestion list for a partial keyword, in its own relevance order. An empty suggestion list is a normal outcome for obscure or gibberish input.",
+        "operationId": "mercari-autocomplete",
+        "parameters": [
+          {
+            "description": "Partial keyword to get suggestions for",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "nike"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mercari.autocompleteResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Mercari search autocomplete",
+        "tags": [
+          "mercari"
+        ]
+      }
+    },
+    "/mercari/home": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Mercari's own curated home-feed recommendations: listing summaries (title, price, thumbnail, condition, seller).",
+        "operationId": "mercari-home",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mercari.homeResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Mercari home feed",
+        "tags": [
+          "mercari"
+        ]
+      }
+    },
+    "/mercari/item/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Mercari item-detail page: description, all photos, price, condition, category, hashtags, the shipping origin state, and a \"similar items\" carousel of related listings.",
+        "operationId": "mercari-item",
+        "parameters": [
+          {
+            "description": "Mercari item id, e.g. from a search result's id field",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "m98337445585"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mercari.ItemDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Mercari item detail",
+        "tags": [
+          "mercari"
+        ]
+      }
+    },
+    "/mercari/master": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Mercari's full reference taxonomy in one call: every category (with parent linkage), every recognized brand, and every clothing/shoe/apparel size. Large (tens of thousands of brand entries) and effectively static -- cache this response rather than polling it.",
+        "operationId": "mercari-master",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mercari.masterResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Mercari full taxonomy (categories, brands, sizes)",
+        "tags": [
+          "mercari"
+        ]
+      }
+    },
+    "/mercari/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Mercari's live resale marketplace by free-text keyword, returning listing summaries (title, price, thumbnail, condition, seller) plus the total matching count.",
+        "operationId": "mercari-search",
+        "parameters": [
+          {
+            "description": "Free-text keyword search",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "nike jacket"
+          },
+          {
+            "description": "Comma-separated category ids (at most 10), from /mercari/master categories[].id; several match any",
+            "in": "query",
+            "name": "category_ids",
+            "type": "string",
+            "x-example": "11"
+          },
+          {
+            "description": "Comma-separated brand ids (at most 10), from /mercari/master brands[].id; several match any",
+            "in": "query",
+            "name": "brand_ids",
+            "type": "string",
+            "x-example": "4578"
+          },
+          {
+            "description": "Keep listings priced at or below this many cents, 0 to 100000000",
+            "in": "query",
+            "name": "max_price_cents",
+            "type": "integer",
+            "x-example": 2500
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mercari.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Mercari listings",
+        "tags": [
+          "mercari"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "mercari"
+    }
+  ]
+}

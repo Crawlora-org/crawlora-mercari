@@ -1,0 +1,43 @@
+{
+  "name": "crawlora/mercari",
+  "description": "PHP client for Crawlora's hosted Mercari API. Access public marketplace search, item details, categories and search suggestions.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "mercari",
+    "mercari-api",
+    "mercari-scraper",
+    "mercari-data",
+    "mercari-public-marketplace-search",
+    "mercari-item-details",
+    "mercari-categories-search-suggestions"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Mercari\\": "php/src/Crawlora/Mercari/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Mercari\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=mercari-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-mercari",
+    "docs": "https://github.com/Crawlora-org/crawlora-mercari/blob/main/php/README.md"
+  }
+}

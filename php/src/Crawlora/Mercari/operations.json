@@ -1,0 +1,179 @@
+{
+  "platform": "mercari",
+  "operationCount": 5,
+  "operationIds": [
+    "mercari-autocomplete",
+    "mercari-home",
+    "mercari-item",
+    "mercari-master",
+    "mercari-search"
+  ],
+  "methods": {
+    "autocomplete": "mercari-autocomplete",
+    "home": "mercari-home",
+    "item": "mercari-item",
+    "master": "mercari-master",
+    "search": "mercari-search"
+  },
+  "operations": {
+    "mercari-autocomplete": {
+      "id": "mercari-autocomplete",
+      "method": "GET",
+      "path": "/mercari/autocomplete",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial keyword to get suggestions for",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "nike"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mercari-home": {
+      "id": "mercari-home",
+      "method": "GET",
+      "path": "/mercari/home",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mercari-item": {
+      "id": "mercari-item",
+      "method": "GET",
+      "path": "/mercari/item/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Mercari item id, e.g. from a search result's id field",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "m98337445585"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mercari-master": {
+      "id": "mercari-master",
+      "method": "GET",
+      "path": "/mercari/master",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mercari-search": {
+      "id": "mercari-search",
+      "method": "GET",
+      "path": "/mercari/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "brand_ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "max_price_cents",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text keyword search",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "nike jacket"
+        },
+        {
+          "description": "Comma-separated category ids (at most 10), from /mercari/master categories[].id; several match any",
+          "in": "query",
+          "name": "category_ids",
+          "type": "string",
+          "x-example": "11"
+        },
+        {
+          "description": "Comma-separated brand ids (at most 10), from /mercari/master brands[].id; several match any",
+          "in": "query",
+          "name": "brand_ids",
+          "type": "string",
+          "x-example": "4578"
+        },
+        {
+          "description": "Keep listings priced at or below this many cents, 0 to 100000000",
+          "in": "query",
+          "name": "max_price_cents",
+          "type": "integer",
+          "x-example": 2500
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
