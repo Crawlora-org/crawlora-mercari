@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crawlora-mercari"
-version = "0.1.0"
+version = "0.2.0"
 description = "Python client for Crawlora's hosted Mercari API. Access public marketplace search, item details, categories and search suggestions."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "mercari", "mercari-api", "mercari-scraper", "mercari-data", "mercari-public-marketplace-search", "mercari-item-details", "mercari-categories-search-suggestions"]

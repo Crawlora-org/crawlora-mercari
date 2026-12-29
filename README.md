@@ -10,7 +10,7 @@ Official Crawlora client packages for the hosted Mercari API. Access 5 API endpo
 - Python: [`crawlora-mercari`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-mercari`](go.mod)
 - Ruby: [`crawlora-mercari`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-mercari:0.1.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-mercari:0.2.0`](java/README.md)
 - PHP: [`crawlora/mercari`](php/README.md)
 - Rust: [`crawlora-mercari`](rust/README.md)
 

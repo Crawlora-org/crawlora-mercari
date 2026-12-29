@@ -1,6 +1,6 @@
 [package]
 name = "crawlora-mercari"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.88"
 description = "Async Rust client for Crawlora's hosted Mercari API. Access public marketplace search, item details, categories and search suggestions. Requires a Crawlora API key."

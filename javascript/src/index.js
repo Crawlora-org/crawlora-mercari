@@ -9,7 +9,7 @@ import {
 
 export class MercariClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-mercari-js/0.1.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-mercari-js/0.2.0" });
     this["autocomplete"] = (...args) => this.request("mercari-autocomplete", ...args);
     this["home"] = (...args) => this.request("mercari-home", ...args);
     this["item"] = (...args) => this.request("mercari-item", ...args);
@@ -27,5 +27,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export default MercariClient;

@@ -2,12 +2,12 @@
   "api_path_prefix": "/mercari/",
   "async_class_name": "AsyncMercariClient",
   "class_name": "MercariClient",
-  "contract_revision": "6173d79ccc431ffcfb76db944da2003093bd9899",
+  "contract_revision": "sha256:5bef0f7f53fcf5e4449a3e2d511b8cb54b41f9b184fe8ad7ad5117b226df57ab",
   "coverage_summary": "public marketplace search, item details, categories and search suggestions",
   "display_name": "Mercari",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-mercari",
-  "golang_version": "0.1.0",
+  "golang_version": "0.2.0",
   "group_name": "mercari",
   "java_description": "Java client for Crawlora's hosted Mercari API. Access public marketplace search, item details, categories and search suggestions. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-mercari",
@@ -18,10 +18,27 @@
   "php_repository": "https://github.com/Crawlora-org/crawlora-mercari",
   "platform": "mercari",
   "python_name": "crawlora-mercari",
+  "releases": [
+    {
+      "changes": [
+        "Updated operation contracts: mercari-autocomplete, mercari-home, mercari-item, mercari-master, mercari-search."
+      ],
+      "date": "2026-12-29",
+      "version": "0.2.0"
+    },
+    {
+      "changes": [
+        "Initial Mercari platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.",
+        "Includes typed endpoint methods generated from contract revision `6173d79ccc431ffcfb76db944da2003093bd9899`."
+      ],
+      "date": "2026-10-07",
+      "version": "0.1.0"
+    }
+  ],
   "repository": "https://github.com/Crawlora-org/crawlora-mercari",
   "ruby_gem_name": "crawlora-mercari",
   "rust_crate_name": "crawlora-mercari",
   "rust_module_name": "crawlora_mercari",
-  "source_contract_sha256": "0d2695295707f928ab367d0180c1483ae97d31e484480b1dc5f81127b486ef29",
-  "version": "0.1.0"
+  "source_contract_sha256": "daaa3e1a90a02fb005dc7913226df259e4e465b4c62e35edeee1cb308301e859",
+  "version": "0.2.0"
 }
